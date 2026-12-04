@@ -1,0 +1,224 @@
+﻿{
+    "products":  [
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/157824/hab-shifa-tq-ultra-strength-black-seed-oil-120-capsules-1-pack",
+                         "max_price":  42.71,
+                         "origin":  null,
+                         "quantity":  "120",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  42.71,
+                         "title":  "Hab Shifa TQ+ Ultra Strength Black Seed Oil 120 Capsules 1 Pack",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/98661/freshwater-farm-australia-hemp-seed-oil-hydrating-body-bar-200g",
+                         "max_price":  3.99,
+                         "origin":  "Freshwater Farm Australia",
+                         "quantity":  "200",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  3.99,
+                         "title":  "Freshwater Farm Australia Hemp Seed Oil Hydrating Body Bar 200g",
+                         "unit":  "g"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/151527/carusos-black-seed-oil-500-60-capsules",
+                         "max_price":  32.49,
+                         "origin":  "Carusos",
+                         "quantity":  "60",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  32.49,
+                         "title":  "Carusos Black Seed Oil 500 60 Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/108731/w7-sweet-dreams-with-vitamin-e-aloe-vera-grape-seed-oil-strawberry-overnight-lip-mask",
+                         "max_price":  4.99,
+                         "origin":  "W7",
+                         "quantity":  null,
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  4.99,
+                         "title":  "W7 Sweet Dreams with Vitamin E Aloe Vera \u0026 Grape Seed Oil Strawberry Overnight Lip Mask",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/148040/go-healthy-hemp-seed-oil-1100mg-100-soft-capsules",
+                         "max_price":  19.25,
+                         "origin":  "GO Healthy",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  19.25,
+                         "title":  "GO Healthy Hemp Seed Oil 1100mg 100 Soft Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/147744/hemp-foods-australia-organic-hemp-gold-seed-oil-500ml-single-unit",
+                         "max_price":  25,
+                         "origin":  "Hemp Foods Australia",
+                         "quantity":  "500",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  25,
+                         "title":  "Hemp Foods Australia Organic Hemp Gold Seed Oil 500ml Single Unit",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/157821/hab-shifa-tq-organic-black-seed-oil-250ml",
+                         "max_price":  39.56,
+                         "origin":  "Hab Shifa",
+                         "quantity":  "250",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  39.56,
+                         "title":  "Hab Shifa TQ+ Organic Black Seed Oil 250ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/151776/go-healthy-hemp-seed-oil-plus-turmeric-100-soft-capsules-new",
+                         "max_price":  21.37,
+                         "origin":  "GO Healthy",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  21.37,
+                         "title":  "GO Healthy Hemp Seed Oil Plus Turmeric 100 Soft Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/98664/freshwater-farm-australia-hemp-seed-oil-hydrating-castile-hand-wash-500ml",
+                         "max_price":  8.99,
+                         "origin":  "Freshwater Farm Australia",
+                         "quantity":  "500",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  8.99,
+                         "title":  "Freshwater Farm Australia Hemp Seed Oil Hydrating Castile Hand Wash 500ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/107553/wagner-hemp-seed-oil-1100mg-100-capsules",
+                         "max_price":  12.99,
+                         "origin":  "Wagner",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  12.99,
+                         "title":  "Wagner Hemp Seed Oil 1100mg 100 Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/99383/freshwater-farm-australia-hemp-seed-oil-hydrating-conditioner-bar-70g",
+                         "max_price":  9.99,
+                         "origin":  "Freshwater Farm Australia",
+                         "quantity":  "70",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  9.99,
+                         "title":  "Freshwater Farm Australia Hemp Seed Oil Hydrating Conditioner Bar 70g",
+                         "unit":  "g"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/94099/microgenics-hemp-seed-oil-1100mg-120-capsules",
+                         "max_price":  19.99,
+                         "origin":  "Microgenics",
+                         "quantity":  "120",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  19.99,
+                         "title":  "Microgenics Hemp Seed Oil 1100mg 120 Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/99384/freshwater-farm-australia-hemp-seed-oil-hydrating-shampoo-bar-100g",
+                         "max_price":  9.99,
+                         "origin":  "Freshwater Farm Australia",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  9.99,
+                         "title":  "Freshwater Farm Australia Hemp Seed Oil Hydrating Shampoo Bar 100g",
+                         "unit":  "g"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/115290/freshwater-farm-hemp-seed-oil-body-wash-500ml",
+                         "max_price":  8.49,
+                         "origin":  "Freshwater Farm",
+                         "quantity":  "500",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  8.49,
+                         "title":  "Freshwater Farm Hemp Seed Oil Body Wash 500ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/137303/petwell-hemp-seed-oil-250ml",
+                         "max_price":  29.95,
+                         "origin":  "PetWell",
+                         "quantity":  "250",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  29.95,
+                         "title":  "PetWell Hemp Seed Oil for Dogs \u0026 Cats 250ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/157820/hab-shifa-tq-organic-black-seed-oil-50ml",
+                         "max_price":  14.96,
+                         "origin":  "Hab Shifa",
+                         "quantity":  "50",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  14.96,
+                         "title":  "Hab Shifa TQ+ Organic Black Seed Oil 50ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/157826/hab-shifa-tq-ultra-strength-black-seed-oil-60-capsules-1-pack",
+                         "max_price":  28.12,
+                         "origin":  "Hab Shifa",
+                         "quantity":  "60",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  28.12,
+                         "title":  "Hab Shifa TQ+ Ultra Strength Black Seed Oil 60 Capsules 1 Pack",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/167252/wagner-black-seed-oil-60-capsules",
+                         "max_price":  17.54,
+                         "origin":  "Wagner",
+                         "quantity":  "60",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  17.54,
+                         "title":  "Wagner Black Seed Oil 60 Capsules",
+                         "unit":  "capsules"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/157825/hab-shifa-3-tq-black-seed-oil-100ml",
+                         "max_price":  41.21,
+                         "origin":  "Hab Shifa",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  41.21,
+                         "title":  "Hab Shifa 3% TQ Black Seed Oil 100ml",
+                         "unit":  "ml"
+                     },
+                     {
+                         "url":  "https://www.chemistwarehouse.com.au/buy/74265/healthy-care-lanolin-cream-with-grape-seed-100g",
+                         "max_price":  5.49,
+                         "origin":  "Healthy Care",
+                         "quantity":  "100",
+                         "Website Name":  "chemiswarehouse",
+                         "currency":  "$",
+                         "min_price":  5.49,
+                         "title":  "Healthy Care Lanolin Cream With Grape Seed 100g",
+                         "unit":  "g"
+                     }
+                 ]
+}

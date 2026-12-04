@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Results Viewer</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #667085; --line: #e3e7ee;
+    --accent: #2f6fed; --good: #0f9d58; --goodbg: #e5f6ec; --bad: #c5392a; --badbg: #fdeceb;
+    --warn: #b7791f; --warnbg: #fdf3dc; --bar: #cfdcfb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1a1f29; --text: #e6e9f0; --muted: #98a2b3; --line: #2a3140;
+      --accent: #6b9bff; --good: #4cc38a; --goodbg: #16342a; --bad: #ff8a7a; --badbg: #3a1f1c;
+      --warn: #f0c36a; --warnbg: #3a2f17; --bar: #2b3d66;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0; }
+  .sub { color: var(--muted); margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); }
+  .drop.over { border-color: var(--accent); color: var(--accent); }
+  button, select, textarea { font: inherit; color: var(--text); background: var(--card);
+         border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  textarea { width: 100%; min-height: 70px; margin-top: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; color: var(--muted); }
+  .chip b { color: var(--text); }
+  .note { border-radius: 8px; padding: 8px 12px; margin-top: 10px; background: var(--warnbg); color: var(--warn); }
+  .site-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .site-head small { color: var(--muted); }
+  .winners { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .win { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--bg); }
+  .win span { display: block; color: var(--muted); font-size: 12px; }
+  .win b { display: block; word-break: break-all; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 980px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; }
+  th:hover { color: var(--accent); }
+  td.best { background: var(--goodbg); color: var(--good); font-weight: 600; }
+  td.bad { color: var(--bad); }
+  .score { position: relative; min-width: 110px; text-align: left; }
+  .score .bar { position: absolute; inset: 3px auto 3px 0; background: var(--bar); border-radius: 4px; z-index: 0; }
+  .score b { position: relative; z-index: 1; padding-left: 6px; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--goodbg); color: var(--good); margin-left: 6px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .raw td, .raw th { text-align: left; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  .help { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Model Results Viewer</h1>
+  <div class="sub">Load <code>results.csv</code> (or <code>results.json</code>) from the model-test folder. Everything stays in your browser.</div>
+
+  <div class="card">
+    <div class="drop" id="drop">
+      <div>Drop <b>results.csv</b> / <b>results.json</b> here, or</div>
+      <div style="margin-top:8px" class="row" >
+        <input type="file" id="file" accept=".csv,.json" multiple>
+        <button id="paste-toggle">Paste text instead</button>
+        <button id="clear">Clear data</button>
+      </div>
+      <textarea id="paste" hidden placeholder="Paste the CSV text or the JSON list here, then press Load pasted text"></textarea>
+      <div><button class="primary" id="paste-load" hidden style="margin-top:8px">Load pasted text</button></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="notes"></div>
+  </div>
+
+  <div class="card" id="controls" hidden>
+    <div class="row">
+      <label>Website
+        <select id="site"></select>
+      </label>
+      <label><input type="checkbox" id="onlyok"> only successful runs</label>
+      <span class="help" style="margin:0">Click a column title to sort. Green = best value in that column.</span>
+    </div>
+  </div>
+
+  <div id="overall"></div>
+  <div id="sites"></div>
+
+  <div class="card" id="rawcard" hidden>
+    <details>
+      <summary>All runs (raw rows)</summary>
+      <div class="tablewrap" style="margin-top:10px"><table class="raw" id="raw"></table></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>How the score works</h2>
+    <div class="help" style="font-size:13px">
+      For each website, models are compared only with each other.<br>
+      <b>Quality (60%)</b> = average of: names found in the page %, fill rate %, products found compared with the best model,
+      and 100 minus the share of products that break your price/title rule.<br>
+      <b>Speed (20%)</b> = fastest model's time divided by this model's time. <b>Cost (20%)</b> = cheapest model's cost divided by this model's cost.<br>
+      The result is multiplied by (0.5 + 0.5 x share of successful runs), so models that fail often score lower.
+      Tokens and cost in the CSV are estimates (about 4 characters per token), not OpenRouter's exact numbers.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STORE_KEY = "model-results-viewer-v1";
+  var raw = [];            // normalized rows
+  var sortKey = "score", sortDir = -1;
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(v) {
+    if (v === "" || v == null) return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+  function bool(v) { return v === true || String(v).toLowerCase() === "true"; }
+  function avg(list, key) {
+    var v = list.map(function (r) { return r[key]; }).filter(function (x) { return x != null; });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null;
+  }
+  function fmt(v, d, pre, suf) {
+    if (v == null) return "–";
+    return (pre || "") + v.toFixed(d) + (suf || "");
+  }
+  function siteOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return String(url || "unknown"); }
+  }
+  function pick(o, names) {
+    for (var i = 0; i < names.length; i++) { if (o[names[i]] !== undefined && o[names[i]] !== "") return o[names[i]]; }
+    return null;
+  }
+
+  // ---------- CSV parser (handles quotes, commas and line breaks inside quotes, BOM) ----------
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var rows = [], row = [], field = "", inQ = false, i = 0, c;
+    while (i < text.length) {
+      c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQ = false; } }
+        else { field += c; }
+      } else if (c === '"') { inQ = true; }
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (c !== "\r") { field += c; }
+      i++;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function normalize(o) {
+    var url = pick(o, ["url"]) || "";
+    var products = num(pick(o, ["products"]));
+    return {
+      time: pick(o, ["time"]) || "",
+      model: pick(o, ["model"]) || "unknown",
+      url: url,
+      site: siteOf(url),
+      provider: pick(o, ["proxy_provider_actual"]) || "",
+      ok: bool(pick(o, ["ok"])),
+      status: pick(o, ["http_status"]),
+      seconds: num(pick(o, ["seconds"])),
+      products: products,
+      unique: num(pick(o, ["unique_products"])),
+      dup: num(pick(o, ["duplicates"])),
+      viol: num(pick(o, ["rule_violations"])),
+      fill: num(pick(o, ["fill_rate_pct"])),
+      names: num(pick(o, ["names_found_in_page_pct"])),
+      prices: num(pick(o, ["prices_found_in_page_pct"])),
+      inTok: num(pick(o, ["est_input_tokens"])),
+      outTok: num(pick(o, ["est_output_tokens"])),
+      cost: num(pick(o, ["est_cost_usd"])),
+      warning: pick(o, ["warning"]) || "",
+      error: pick(o, ["error"]) || ""
+    };
+  }
+
+  var notes = [];
+  function loadText(name, text) {
+    var added = [];
+    try {
+      if (/\.json$/i.test(name) || /^\s*[\[{]/.test(text)) {
+        var data = JSON.parse(text);
+        if (!Array.isArray(data)) data = [data];
+        added = data.map(normalize);
+      } else {
+        var rows = parseCSV(text).filter(function (r) { return r.length > 1 || (r[0] || "").trim() !== ""; });
+        var head = (rows.shift() || []).map(function (h) { return h.trim(); });
+        var bad = 0;
+        rows.forEach(function (r) {
+          if (r.length !== head.length) bad++;
+          var o = {};
+          head.forEach(function (h, i) { o[h] = r[i] === undefined ? "" : r[i]; });
+          added.push(normalize(o));
+        });
+        if (bad) notes.push(name + ": " + bad + " row(s) have a different number of columns than the header. " +
+          "This happens when the script gained new columns after the file was first created. " +
+          "Their numbers may sit in the wrong columns. results.json is exact, so load that instead, or delete results.csv and run again.");
+      }
+    } catch (e) {
+      notes.push(name + ": could not read this file (" + e.message + ")");
+    }
+    // merge, skip duplicates (same time + model + url)
+    var seen = {};
+    raw.forEach(function (r) { seen[r.time + "|" + r.model + "|" + r.url] = 1; });
+    added.forEach(function (r) {
+      var k = r.time + "|" + r.model + "|" + r.url;
+      if (!seen[k]) { seen[k] = 1; raw.push(r); }
+    });
+  }
+
+  // ---------- aggregation ----------
+  function aggregate(rows) {
+    var bySite = {};
+    rows.forEach(function (r) {
+      (bySite[r.site] = bySite[r.site] || {});
+      (bySite[r.site][r.model] = bySite[r.site][r.model] || []).push(r);
+    });
+    var out = {};
+    Object.keys(bySite).sort().forEach(function (site) {
+      var models = Object.keys(bySite[site]).map(function (m) {
+        var list = bySite[site][m];
+        var okRuns = list.filter(function (r) { return r.ok; }).length;
+        var products = avg(list, "products");
+        var viol = avg(list, "viol");
+        return {
+          model: m, runs: list.length, okRate: okRuns / list.length, okRuns: okRuns,
+          products: products, fill: avg(list, "fill"), names: avg(list, "names"), prices: avg(list, "prices"),
+          viol: viol, dup: avg(list, "dup"), seconds: avg(list, "seconds"), cost: avg(list, "cost"),
+          inTok: avg(list, "inTok"), outTok: avg(list, "outTok"),
+          warnings: list.filter(function (r) { return r.warning; }).length,
+          errors: list.filter(function (r) { return r.error; }).length,
+          providers: Array.from(new Set(list.map(function (r) { return r.provider; }).filter(Boolean))).join(", ")
+        };
+      });
+      scoreSite(models);
+      out[site] = models;
+    });
+    return out;
+  }
+
+  function scoreSite(models) {
+    var maxP = Math.max.apply(null, models.map(function (m) { return m.products || 0; })) || 1;
+    var secs = models.map(function (m) { return m.seconds; }).filter(function (x) { return x > 0; });
+    var costs = models.map(function (m) { return m.cost; }).filter(function (x) { return x > 0; });
+    var minSec = secs.length ? Math.min.apply(null, secs) : null;
+    var minCost = costs.length ? Math.min.apply(null, costs) : null;
+    models.forEach(function (m) {
+      var parts = [];
+      if (m.names != null) parts.push(m.names);
+      if (m.fill != null) parts.push(m.fill);
+      parts.push((m.products || 0) / maxP * 100);
+      if (m.products > 0) parts.push(Math.max(0, 100 - (m.viol || 0) / m.products * 100));
+      var quality = (m.products > 0) ? parts.reduce(function (a, b) { return a + b; }, 0) / parts.length : 0;
+      var speed = (minSec && m.seconds > 0) ? minSec / m.seconds * 100 : null;
+      var cost = (minCost && m.cost > 0) ? minCost / m.cost * 100 : null;
+      var w = 0.6, total = 0.6 * quality;
+      if (speed != null) { total += 0.2 * speed; w += 0.2; }
+      if (cost != null) { total += 0.2 * cost; w += 0.2; }
+      m.score = (total / w) * (0.5 + 0.5 * m.okRate);
+    });
+  }
+
+  // ---------- rendering ----------
+  var COLS = [
+    ["model", "Model", null], ["runs", "Runs", null], ["okRate", "OK", "hi"], ["products", "Products", "hi"],
+    ["fill", "Fill %", "hi"], ["names", "Names in page %", "hi"], ["prices", "Prices in page %", "hi"],
+    ["viol", "Rule viol.", "lo"], ["dup", "Dupes", "lo"], ["seconds", "Time s", "lo"],
+    ["cost", "Cost / request", "lo"], ["cost1000", "Cost / 1000", "lo"], ["tokens", "Tokens in / out", null],
+    ["warnings", "Warnings", "lo"], ["score", "Score", "hi"]
+  ];
+
+  function val(m, k) { return k === "cost1000" ? (m.cost == null ? null : m.cost * 1000) : m[k]; }
+
+  function bestOf(models, k, dir) {
+    var vals = models.map(function (m) { return val(m, k); }).filter(function (x) { return x != null; });
+    if (!vals.length) return null;
+    return dir === "lo" ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+  }
+
+  function cell(m, k, best) {
+    var v = val(m, k), isBest = (best != null && v != null && v === best && models_count > 1);
+    var cls = isBest ? ' class="best"' : "";
+    switch (k) {
+      case "model": return "<td>" + esc(m.model) + (m.providers ? '<div class="help" style="margin:0">' + esc(m.providers) + "</div>" : "") + "</td>";
+      case "runs": return "<td>" + m.runs + "</td>";
+      case "okRate": return "<td" + cls + ">" + Math.round(m.okRate * 100) + "% (" + m.okRuns + "/" + m.runs + ")</td>";
+      case "products": return "<td" + cls + ">" + fmt(v, 1) + "</td>";
+      case "fill": case "names": case "prices": return "<td" + cls + ">" + fmt(v, 1, "", "%") + "</td>";
+      case "viol": case "dup": return "<td" + cls + (v > 0 && !isBest ? ' class="bad"' : "") + ">" + fmt(v, 1) + "</td>";
+      case "seconds": return "<td" + cls + ">" + fmt(v, 1, "", " s") + "</td>";
+      case "cost": return "<td" + cls + ">" + fmt(v, 5, "$") + "</td>";
+      case "cost1000": return "<td" + cls + ">" + fmt(v, 2, "$") + "</td>";
+      case "tokens": return "<td>" + (m.inTok == null ? "–" : Math.round(m.inTok)) + " / " + (m.outTok == null ? "–" : Math.round(m.outTok)) + "</td>";
+      case "warnings": return "<td" + cls + (m.warnings + m.errors > 0 ? ' class="bad"' : "") + ">" + m.warnings + (m.errors ? " + " + m.errors + " err" : "") + "</td>";
+      case "score": return '<td class="score"><span class="bar" style="width:' + Math.max(2, m.score).toFixed(0) + '%"></span><b>' + m.score.toFixed(1) + "</b></td>";
+    }
+    return "<td></td>";
+  }
+  var models_count = 1;
+
+  function siteTable(site, models) {
+    models_count = models.length;
+    var sorted = models.slice().sort(function (a, b) {
+      var x = val(a, sortKey), y = val(b, sortKey);
+      if (sortKey === "model") return a.model.localeCompare(b.model) * sortDir;
+      x = x == null ? -Infinity : x; y = y == null ? -Infinity : y;
+      return (x - y) * sortDir;
+    });
+    var best = {};
+    COLS.forEach(function (c) { if (c[2]) best[c[0]] = bestOf(models, c[0], c[2]); });
+
+    var head = "<tr>" + COLS.map(function (c) {
+      var arrow = c[0] === sortKey ? (sortDir < 0 ? " ▼" : " ▲") : "";
+      return '<th data-k="' + c[0] + '">' + c[1] + arrow + "</th>";
+    }).join("") + "</tr>";
+    var body = sorted.map(function (m) {
+      return "<tr>" + COLS.map(function (c) { return cell(m, c[0], best[c[0]]); }).join("") + "</tr>";
+    }).join("");
+
+    function winner(label, pickFn) {
+      var m = pickFn(); return '<div class="win"><span>' + label + "</span><b>" + (m ? esc(m.model) : "–") + "</b></div>";
+    }
+    var byScore = models.slice().sort(function (a, b) { return b.score - a.score; })[0];
+    var byAcc = models.filter(function (m) { return m.names != null; })
+      .sort(function (a, b) { return (b.names + (b.fill || 0) / 1000) - (a.names + (a.fill || 0) / 1000); })[0];
+    var byCost = models.filter(function (m) { return m.cost > 0; }).sort(function (a, b) { return a.cost - b.cost; })[0];
+    var bySpeed = models.filter(function (m) { return m.seconds > 0; }).sort(function (a, b) { return a.seconds - b.seconds; })[0];
+    var runs = models.reduce(function (a, m) { return a + m.runs; }, 0);
+
+    return '<div class="card"><div class="site-head"><h2>' + esc(site) + "</h2><small>" + models.length + " model(s), " + runs + " run(s)</small></div>" +
+      '<div class="winners">' +
+      winner("Best overall", function () { return byScore; }) +
+      winner("Most accurate", function () { return byAcc; }) +
+      winner("Cheapest", function () { return byCost; }) +
+      winner("Fastest", function () { return bySpeed; }) +
+      '</div><div class="tablewrap"><table><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></div>";
+  }
+
+  function overallCard(agg) {
+    var sites = Object.keys(agg);
+    if (sites.length < 2) return "";
+    var per = {};
+    sites.forEach(function (s) {
+      var top = agg[s].slice().sort(function (a, b) { return b.score - a.score; })[0];
+      agg[s].forEach(function (m) {
+        var p = (per[m.model] = per[m.model] || { model: m.model, scores: [], wins: 0, sites: 0 });
+        p.scores.push(m.score); p.sites++; if (m === top) p.wins++;
+      });
+    });
+    var list = Object.keys(per).map(function (k) {
+      var p = per[k]; p.avg = p.scores.reduce(function (a, b) { return a + b; }, 0) / p.scores.length; return p;
+    }).sort(function (a, b) { return b.avg - a.avg; });
+    var body = list.map(function (p, i) {
+      return "<tr><td>" + esc(p.model) + (i === 0 ? '<span class="tag">best average</span>' : "") + "</td><td>" + p.sites + " / " + sites.length +
+        "</td><td>" + p.wins + '</td><td class="score"><span class="bar" style="width:' + Math.max(2, p.avg).toFixed(0) +
+        '%"></span><b>' + p.avg.toFixed(1) + "</b></td></tr>";
+    }).join("");
+    return '<div class="card"><div class="site-head"><h2>Across all websites</h2><small>average of each website\'s score</small></div>' +
+      '<div class="tablewrap"><table style="min-width:520px"><thead><tr><th>Model</th><th>Websites tested</th><th>Website wins</th><th>Average score</th></tr></thead><tbody>' +
+      body + "</tbody></table></div></div>";
+  }
+
+  function rawTable(rows) {
+    var cols = ["time", "site", "model", "provider", "ok", "status", "products", "seconds", "cost", "warning", "error"];
+    var head = "<tr>" + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr>";
+    var body = rows.slice(-500).reverse().map(function (r) {
+      return "<tr>" + cols.map(function (c) {
+        var v = r[c]; if (c === "ok") v = r.ok ? "yes" : "no";
+        return '<td title="' + esc(v) + '">' + esc(v == null ? "" : v) + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return head + body;
+  }
+
+  function render() {
+    var has = raw.length > 0;
+    document.getElementById("controls").hidden = !has;
+    document.getElementById("rawcard").hidden = !has;
+    var onlyOk = document.getElementById("onlyok").checked;
+    var rows = onlyOk ? raw.filter(function (r) { return r.ok; }) : raw;
+
+    var agg = aggregate(rows);
+    var allAgg = aggregate(raw);
+    var siteSel = document.getElementById("site");
+    var current = siteSel.value || "__all";
+    var allSites = Object.keys(allAgg);
+    siteSel.innerHTML = '<option value="__all">All websites (' + allSites.length + ")</option>" +
+      allSites.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+    siteSel.value = allSites.indexOf(current) >= 0 ? current : "__all";
+
+    var models = {}; raw.forEach(function (r) { models[r.model] = 1; });
+    document.getElementById("chips").innerHTML = has
+      ? '<span class="chip"><b>' + raw.length + "</b> runs</span>" +
+        '<span class="chip"><b>' + allSites.length + "</b> websites</span>" +
+        '<span class="chip"><b>' + Object.keys(models).length + "</b> models</span>" +
+        '<span class="chip"><b>' + raw.filter(function (r) { return r.ok; }).length + "</b> successful</span>"
+      : "";
+    document.getElementById("notes").innerHTML = notes.map(function (n) { return '<div class="note">' + esc(n) + "</div>"; }).join("");
+
+    var sitesEl = document.getElementById("sites"), overallEl = document.getElementById("overall");
+    if (!has) {
+      overallEl.innerHTML = "";
+      sitesEl.innerHTML = '<div class="card empty">No data yet. Load results.csv or results.json above.</div>';
+      return;
+    }
+    var chosen = siteSel.value;
+    var shown = Object.keys(agg).filter(function (s) { return chosen === "__all" || s === chosen; });
+    overallEl.innerHTML = chosen === "__all" ? overallCard(agg) : "";
+    sitesEl.innerHTML = shown.length
+      ? shown.map(function (s) { return siteTable(s, agg[s]); }).join("")
+      : '<div class="card empty">No runs match this filter.</div>';
+    document.getElementById("raw").innerHTML = rawTable(raw);
+
+    Array.prototype.forEach.call(sitesEl.querySelectorAll("th[data-k]"), function (th) {
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-k");
+        if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "model") ? 1 : -1; }
+        render();
+      });
+    });
+  }
+
+  // ---------- saved copy in this browser (optional convenience) ----------
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(raw)); } catch (e) {} }
+  function restore() {
+    try { var s = localStorage.getItem(STORE_KEY); if (s) raw = JSON.parse(s); } catch (e) { raw = []; }
+  }
+
+  // ---------- inputs ----------
+  function readFiles(files) {
+    var pending = files.length;
+    if (!pending) return;
+    Array.prototype.forEach.call(files, function (f) {
+      var rd = new FileReader();
+      rd.onload = function () { loadText(f.name, String(rd.result)); if (--pending === 0) { save(); render(); } };
+      rd.onerror = function () { notes.push(f.name + ": could not be read"); if (--pending === 0) render(); };
+      rd.readAsText(f);
+    });
+  }
+  document.getElementById("file").addEventListener("change", function (e) { readFiles(e.target.files); e.target.value = ""; });
+  var drop = document.getElementById("drop");
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { readFiles(e.dataTransfer.files); });
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    var t = document.getElementById("paste"), b = document.getElementById("paste-load");
+    t.hidden = !t.hidden; b.hidden = t.hidden;
+  });
+  document.getElementById("paste-load").addEventListener("click", function () {
+    var t = document.getElementById("paste");
+    if (t.value.trim()) { loadText("pasted text", t.value); t.value = ""; save(); render(); }
+  });
+  document.getElementById("clear").addEventListener("click", function () {
+    raw = []; notes = []; save(); render();
+  });
+  document.getElementById("site").addEventListener("change", render);
+  document.getElementById("onlyok").addEventListener("change", render);
+
+  restore();
+  render();
+})();
+</script>
+</body>
+</html>

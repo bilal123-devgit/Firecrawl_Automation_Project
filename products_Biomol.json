@@ -1,0 +1,136 @@
+﻿{
+    "products":  [
+                     {
+                         "url":  "https://www.biomol.com/products/accessory-reagents/protein-markers/biomol-blueplus-prestained-protein-ladder-10-180-kda-10008?fs=2623742251",
+                         "max_price":  183,
+                         "origin":  "Biomol GmbH",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  183,
+                         "title":  "Biomol BLUEplus prestained Protein Ladder (10-180 kDa)",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/accessory-reagents/protein-markers/biomol-blu13-prestained-protein-ladder-5-245-kda-10009?fs=2623742251",
+                         "max_price":  218,
+                         "origin":  "Biomol GmbH",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  218,
+                         "title":  "Biomol Blu13 Prestained Protein Ladder (5-245 kDa)",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/antibodies/primary-antibodies/general/anti-nlrp3/nalp3-clone-cryo-2-ag-20b-0014-c100?fs=2623742251",
+                         "max_price":  385,
+                         "origin":  "AdipoGen",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  385,
+                         "title":  "Anti-NLRP3/NALP3, clone Cryo-2",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/proteins-and-peptides/proteins/cd40-muig-fusion-protein-human-preservative-free-anc-504-820?fs=2623742251",
+                         "max_price":  652,
+                         "origin":  "human",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  652,
+                         "title":  "CD40 -muIg Fusion Protein, (human), preservative free",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/proteins-and-peptides/proteins/cd152-ctla-4-muig-fusion-protein-human-preservative-free-anc-501-820?fs=2623742251",
+                         "max_price":  652,
+                         "origin":  "primates, mouse, porcine, cow, cat",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  652,
+                         "title":  "CD152 [CTLA-4] -muIg Fusion Protein, (human), preservative free",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/assay-kits/elisa-and-immunoassays/protein-carbonyl-elisa-kit-arg81227.96?fs=2623742251",
+                         "max_price":  1743,
+                         "origin":  "Arigo",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  1743,
+                         "title":  "Protein Carbonyl ELISA Kit",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/toolkits/conjugation-kits/readilink-tm-ifluor-tm-647-protein-labeling-kit-microscale-optimized-for-labeling-100-g-antibody-abd-1235?fs=2623742251",
+                         "max_price":  218,
+                         "origin":  "AAT Bioquest",
+                         "quantity":  "100 µg",
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  218,
+                         "title":  "ReadiLink(TM) iFluor(TM) 647 Protein Labeling Kit *Microscale Optimized for Labeling 100 µg Antibody",
+                         "unit":  "µg"
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/toolkits/conjugation-kits/readilink-tm-ifluor-tm-750-protein-labeling-kit-microscale-optimized-for-labeling-100-g-antibody-abd-1250?fs=2623742251",
+                         "max_price":  218,
+                         "origin":  "AAT Bioquest",
+                         "quantity":  "100 µg",
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  218,
+                         "title":  "ReadiLink(TM) iFluor(TM) 750 Protein Labeling Kit *Microscale Optimized for Labeling 100 µg Antibody",
+                         "unit":  "µg"
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/toolkits/conjugation-kits/buccutite-tm-rapid-protein-crosslinking-kit-microscale-optimized-for-crosslinking-100-ug-antibody-abd-1315?fs=2623742251",
+                         "max_price":  434,
+                         "origin":  "AAT Bioquest",
+                         "quantity":  "100 ug",
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  434,
+                         "title":  "Buccutite(TM) Rapid Protein Crosslinking Kit *Microscale Optimized for Crosslinking 100 ug Antibody ",
+                         "unit":  "ug"
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/proteins-and-peptides/proteins/cd152-ctla-4-muig-fusion-protein-human-biotin-conjugated-anc-501-030?fs=2623742251",
+                         "max_price":  782,
+                         "origin":  "primates, mouse, porcine, cow, cat",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  782,
+                         "title":  "CD152 [CTLA-4] -muIg Fusion Protein, (human), Biotin conjugated",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/toolkits/conjugation-kits/readilink-tm-protein-biotinylation-kit-powered-by-biotin-visionization-technology-abd-5521?fs=2623742251",
+                         "max_price":  291,
+                         "origin":  "AAT Bioquest",
+                         "quantity":  null,
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  291,
+                         "title":  "ReadiLink(TM) Protein Biotinylation Kit *Powered by Biotin Visionization Technology*",
+                         "unit":  null
+                     },
+                     {
+                         "url":  "https://www.biomol.com/products/toolkits/conjugation-kits/readilink-tm-ifluor-tm-594-protein-labeling-kit-microscale-optimized-for-labeling-100-g-antibody-abd-1230?fs=2623742251",
+                         "max_price":  218,
+                         "origin":  "AAT Bioquest",
+                         "quantity":  "100 µg",
+                         "Website Name":  "Biomol",
+                         "currency":  "€",
+                         "min_price":  218,
+                         "title":  "ReadiLink(TM) iFluor(TM) 594 Protein Labeling Kit *Microscale Optimized for Labeling 100 µg Antibody",
+                         "unit":  "µg"
+                     }
+                 ]
+}
